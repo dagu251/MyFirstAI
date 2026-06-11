@@ -31,13 +31,36 @@
       transform: translateY(2px);
       box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
     }
+
+    #toast {
+      position: fixed;
+      top: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 14px 28px;
+      border-radius: 10px;
+      background: rgba(0, 0, 0, 0.85);
+      color: #fff;
+      font-size: 1.1rem;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    #toast.show {
+      opacity: 1;
+    }
   </style>
 </head>
 <body>
   <button id="hello-btn">Hello HackerU</button>
+  <div id="toast" role="status"></div>
 
   <script>
     const btn = document.getElementById("hello-btn");
+    const toast = document.getElementById("toast");
+    let toastTimer;
 
     function randomColor() {
       const r = Math.floor(Math.random() * 256);
@@ -46,8 +69,15 @@
       return `rgb(${r}, ${g}, ${b})`;
     }
 
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 2500);
+    }
+
     btn.addEventListener("click", () => {
-      alert("💻 Warning: Excessive awesomeness detected at HackerU!");
+      showToast("💻 Warning: Excessive awesomeness detected at HackerU!");
       document.body.style.backgroundColor = randomColor();
     });
   </script>
